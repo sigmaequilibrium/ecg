@@ -1,2 +1,15 @@
+# Made by the commands of this project
+/data/
+/reports/
+/ecg-demo/
+*.db
+*.db-results/
+
+# Made by Python tools
+/.venv/
+/build/
+/dist/
+*.egg-info/
 __pycache__/
 *.py[cod]
+.pytest_cache/

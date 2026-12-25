@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-from __future__ import annotations
+"""Create an empty results database, or leave an existing one as it is."""
 
 import argparse
+import sys
 from pathlib import Path
 
-from ecg_analysis.db import initialize_database
+from ecg_analysis import store
+from ecg_analysis.cli import guarded
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Initialize ECG analysis SQLite database")
-    parser.add_argument("--db-path", type=Path, default=Path("data/ecg_analysis.db"))
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db-path", type=Path, default=store.DEFAULT_DB)
     args = parser.parse_args()
-
-    path = initialize_database(args.db_path)
-    print(f"Initialized database at: {path}")
+    with store.connect(args.db_path, create=True):
+        print(f"Initialized database at: {args.db_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(guarded(main))

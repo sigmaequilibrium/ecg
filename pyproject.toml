@@ -1,19 +1,35 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ecg-analysis"
-version = "0.1.0"
-description = "Beat/lead ECG wave area analysis for PTB-XL+ style datasets"
+description = "Areas of the Q wave, the QRS complex and the T wave in PTB-XL recordings"
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dynamic = ["version"]
+dependencies = ["matplotlib>=3.8", "numpy>=1.26"]
 
-[tool.setuptools]
-package-dir = {"" = "src"}
+[project.optional-dependencies]
+wfdb = [
+    "wfdb>=6.0; python_version >= '3.11'",
+    "wfdb>=4.3.1,<5; python_version < '3.11'",
+]
+test = ["ecg-analysis[wfdb]", "pytest>=8"]
+
+[project.scripts]
+ecg-analysis = "ecg_analysis.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ecg_analysis.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = [
+    "error",
+    # Old releases of matplotlib call names that newer releases of pyparsing deprecate.
+    "ignore:.*deprecated.*:DeprecationWarning:matplotlib",
+]

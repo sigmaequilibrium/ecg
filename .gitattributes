@@ -1,0 +1,4 @@
+# Shell scripts need Unix line ends, also on Windows.
+*.sh text eol=lf
+# The published test data stays byte for byte as it is.
+tests/data/** -text
